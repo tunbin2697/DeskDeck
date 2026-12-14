@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DeskDeck — Mini Display (HDMI)</title>
+  <link rel="stylesheet" href="/studio/deck_display.css" />
+</head>
+<body>
+  <div id="bgLayer" class="bg-layer"></div>
+  <div id="scrimLayer" class="scrim-layer"></div>
+
+  <div class="top-controls">
+    <span id="connBadge" class="mini-pill">● Kết nối...</span>
+    <button id="btnToggleMode" class="mini-pill btn-pill">⊞ Mở Full Deck</button>
+    <button id="btnFullscreen" class="mini-pill btn-pill">⛶ Fullscreen</button>
+  </div>
+
+  <main id="stage" class="stage layout-right">
+    <section id="clockPanel" class="clock-panel">
+      <div id="clockTime" class="clock-time">00:00</div>
+      <div id="clockDate" class="clock-date">Đang tải...</div>
+      <div id="pomoPill" class="pomo-pill">
+        <span id="pomoTimer">25:00</span>
+        <button id="btnPomoToggle" class="pomo-btn">▶</button>
+        <button id="btnPomoReset" class="pomo-btn">↺</button>
+      </div>
+    </section>
+
+    <section id="deckPanel" class="deck-panel">
+      <div id="deckGrid" class="deck-grid"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="/studio/deck_display.js"></script>
+</body>
+</html>

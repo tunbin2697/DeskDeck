@@ -1,0 +1,200 @@
+:root {
+  --surface: rgba(24, 28, 36, 0.82);
+  --border: rgba(255, 255, 255, 0.14);
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+}
+
+* { box-sizing: border-box; user-select: none; }
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #090b10;
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+.bg-layer {
+  position: fixed;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: background-image 0.4s ease;
+}
+.scrim-layer {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 11, 16, 0.38);
+}
+
+.top-controls {
+  position: fixed;
+  top: 12px;
+  right: 14px;
+  z-index: 20;
+  display: flex;
+  gap: 8px;
+  opacity: 0.35;
+  transition: opacity 0.2s;
+}
+.top-controls:hover { opacity: 1; }
+
+.mini-pill {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 700;
+  backdrop-filter: blur(8px);
+}
+.btn-pill { cursor: pointer; }
+.btn-pill:hover { border-color: var(--accent); color: var(--accent); }
+
+.stage {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  padding: 28px 28px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.stage.layout-left { flex-direction: row-reverse; }
+.stage.full-deck .clock-panel { display: none; }
+.stage.full-deck .deck-panel {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+.clock-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+  min-width: 220px;
+}
+.stage.layout-left .clock-panel { align-items: flex-end; text-align: right; }
+
+.clock-time {
+  font-size: clamp(48px, 8vw, 96px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -2px;
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+}
+.clock-date {
+  font-size: clamp(14px, 1.8vw, 20px);
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.pomo-pill {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  padding: 6px 12px;
+  font-weight: 800;
+  font-size: 14px;
+}
+.pomo-btn {
+  border: 0;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.deck-panel {
+  width: min(58vw, 560px);
+  height: min(72vh, 380px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.deck-grid {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.tile {
+  position: relative;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px;
+  overflow: hidden;
+  transition: transform 0.08s ease;
+}
+.tile:active { transform: scale(0.95); }
+.tile-icon { font-size: 24px; line-height: 1; }
+.tile-sticker { width: 32px; height: 32px; object-fit: contain; }
+.tile-label {
+  font-size: 12px;
+  font-weight: 700;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.stage:not(.full-deck) .tile-label { display: none; }
+
+.slider-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: rgba(56, 189, 248, 0.28);
+  pointer-events: none;
+}
+.slider-val {
+  position: relative;
+  z-index: 2;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.toast {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(15, 23, 42, 0.92);
+  color: #fff;
+  padding: 7px 14px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  z-index: 30;
+}
+.toast.show { opacity: 1; }

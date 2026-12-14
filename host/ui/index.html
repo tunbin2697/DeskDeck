@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="vi" data-theme="forest_light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DeskDeck Studio — Notion Forest</title>
+  <link rel="stylesheet" href="/studio/studio.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="workspace-head">
+        <span class="ws-icon">🌲</span>
+        <div class="ws-meta">
+          <div class="ws-title">DeskDeck Studio</div>
+          <div id="hostSubtitle" class="ws-sub">Localhost Host</div>
+        </div>
+      </div>
+
+      <nav class="nav-group">
+        <div class="nav-label">Workspace</div>
+        <button class="nav-item active" data-section="overview">🏡 Overview</button>
+        <button class="nav-item" data-section="deck">🎛️ Custom Deck &amp; Nút</button>
+        <button class="nav-item" data-section="ai">✨ Ảnh nền &amp; AI Theme</button>
+        <button class="nav-item" data-section="themes">🎨 Giao diện Studio</button>
+        <button class="nav-item" data-section="security">🔒 Thiết bị &amp; Bảo mật</button>
+        <button class="nav-item" data-section="extension">🧩 Browser Extension</button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <span id="pollStatus">● Auto-Sync 2 chiều</span>
+      </div>
+    </aside>
+
+    <main class="main-pane">
+      <header class="topbar">
+        <div class="breadcrumb">
+          <span>🌲 DeskDeck</span>
+          <span class="sep">/</span>
+          <span id="crumbSection">Overview</span>
+        </div>
+        <div class="top-pills">
+          <span id="pillMobile" class="pill pill-green">Mobile: 0</span>
+          <span id="pillExt" class="pill pill-gray">Extension: OFF</span>
+          <span id="pillPin" class="pill pill-blue">PIN: ------</span>
+          <span class="pill pill-green">● Auto-Sync</span>
+        </div>
+      </header>
+
+      <div class="cover-banner" id="coverBanner">
+        <img id="coverImg" alt="Active DeskDeck Wallpaper" />
+        <div class="cover-overlay"></div>
+      </div>
+
+      <div class="page-wrap">
+        <div class="page-header">
+          <div class="page-emoji" id="pageEmoji">🌲</div>
+          <h1 id="pageTitle">Forest</h1>
+          <p class="page-desc" id="pageDesc">
+            Trung tâm cấu hình hợp nhất — mọi thay đổi tự động đồng bộ 2 chiều xuống điện thoại.
+          </p>
+        </div>
+
+        <!-- OVERVIEW -->
+        <section id="sec-overview" class="section active">
+          <div class="callout-grid">
+            <div class="callout callout-green">
+              <div class="co-label">Host Server</div>
+              <div id="coHost" class="co-val">Online</div>
+            </div>
+            <div class="callout callout-blue">
+              <div class="co-label">Ảnh nền &amp; Gemini AI</div>
+              <div id="coAi" class="co-val">—</div>
+            </div>
+            <div class="callout callout-purple">
+              <div class="co-label">Thiết bị tin tưởng</div>
+              <div id="coDevices" class="co-val">0 thiết bị</div>
+            </div>
+            <div class="callout callout-amber">
+              <div class="co-label">Nút bấm / Macro</div>
+              <div id="coButtons" class="co-val">0 mục</div>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="block">
+              <h2>Tùy chọn khởi động Windows App</h2>
+              <div class="field-label">Khi mở DeskDeck.exe (đóng cửa sổ X luôn chạy ngầm dưới System Tray)</div>
+              <div id="appStartupCards" class="card-scroll-row"></div>
+              <label class="check-row" style="margin-top:10px;">
+                <input id="chkLaunchMiniDeck" type="checkbox" />
+                <span>Tự mở Deck ảo (màn hình rời HDMI) khi khởi động</span>
+              </label>
+              <label class="check-row" style="margin-top:4px;">
+                <input id="chkLaunchAtLogin" type="checkbox" />
+                <span>Tự khởi động DeskDeck cùng Windows</span>
+              </label>
+              <div class="btn-row" style="margin-top:8px;">
+                <a href="/deck-display" target="_blank" class="btn-primary" style="text-decoration:none;">🖥️ Mở Deck ảo ngay (HDMI)</a>
+              </div>
+            </div>
+            <div class="block">
+              <h2>Ảnh nền đang đồng bộ (Studio = Mobile = AI)</h2>
+              <div class="wp-preview-box">
+                <img id="overviewWpImg" alt="Current Active Wallpaper" />
+              </div>
+              <div id="overviewAiSummary" class="quote-bar">
+                Đang tải thông tin AI Theme Director...
+              </div>
+              <div class="btn-row">
+                <button id="btnQuickGemini" class="btn-primary">✨ Phân tích lại bằng Gemini</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VISUAL DECK EDITOR -->
+        <section id="sec-deck" class="section">
+          <div class="deck-toolbar">
+            <div id="edGridSizeChips" class="chip-strip"></div>
+            <span id="deckSyncStatus" class="pill pill-green">● Kéo-thả tự lưu &amp; đồng bộ Mobile</span>
+          </div>
+
+          <div class="deck-editor-layout">
+            <div class="block">
+              <h2>Lưới nút bấm (Kéo-thả chen chúc • Bấm ô để sửa • Bấm + để thêm)</h2>
+              <div id="visualDeckGrid" class="visual-deck-grid"></div>
+            </div>
+
+            <div class="block">
+              <h2 id="edTitle">Chọn 1 ô trên lưới để thêm hoặc sửa</h2>
+
+              <div class="field-label">1. Chọn nhóm Windows System API</div>
+              <div id="edCategoryTabs" class="chip-strip"></div>
+
+              <div class="field-label" style="margin-top:10px;">2. Chọn hành động (tự gợi ý tên &amp; icon)</div>
+              <div id="edActionCards" class="card-scroll-row"></div>
+
+              <div id="edSliderSizeWrap" class="param-box" style="display:none; margin-top:10px;">
+                <div class="field-label">Kích thước thanh trượt (highlight trực tiếp trên lưới)</div>
+                <div id="edSliderSizeChips" class="chip-strip"></div>
+                <input id="edColSpan" type="hidden" value="2" />
+                <input id="edRowSpan" type="hidden" value="1" />
+              </div>
+
+              <div id="edStepWrap" class="param-box" style="display:none; margin-top:10px;">
+                <div class="field-label" id="edStepLabel">Bước nhảy (%)</div>
+                <div class="btn-row">
+                  <input id="edStep" type="number" min="0" max="100" value="5" style="width:80px;" />
+                  <div id="edStepQuick" class="chip-strip"></div>
+                </div>
+              </div>
+
+              <div id="edTargetWrap" class="param-box" style="display:none; margin-top:10px;">
+                <div class="field-label">Tham số Target (App .exe / URL / Hotkey)</div>
+                <input id="edTarget" type="text" placeholder="wt.exe hoặc https://..." />
+              </div>
+
+              <div id="edMonitorWrap" class="param-box" style="display:none; margin-top:10px;">
+                <div class="field-label">Màn hình PC (Monitor Index)</div>
+                <div id="edMonitorChips" class="chip-strip"></div>
+                <input id="edMonitor" type="hidden" value="0" />
+              </div>
+
+              <div class="field-label" style="margin-top:10px;">3. Tên hiển thị &amp; Màu viền Macro (chỉ đổi bằng tay)</div>
+              <div class="btn-row">
+                <input id="edLabel" type="text" placeholder="Tên nút..." style="flex:1; min-width:150px;" />
+                <input id="edColor" type="color" value="#3B82F6" />
+                <div id="edColorSwatches" class="swatch-row"></div>
+              </div>
+
+              <div class="field-label" style="margin-top:10px;">4. Chọn Icon trực quan (đồng bộ Mobile &amp; Stickers)</div>
+              <div id="edIconSourceTabs" class="chip-strip" style="margin-bottom:8px;"></div>
+              <div id="edIconGrid" class="icon-grid"></div>
+              <input id="edIcon" type="hidden" value="apps" />
+              <input id="edIconType" type="hidden" value="material" />
+              <input id="edCol" type="hidden" value="0" />
+              <input id="edRow" type="hidden" value="0" />
+
+              <div class="btn-row" style="margin-top:12px;">
+                <button id="btnApplyItem" class="btn-primary">✓ Cập nhật ô này</button>
+                <button id="btnDeleteItem" class="btn-danger" style="display:none;">🗑 Xóa nút</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- WALLPAPER SOURCE + AI THEME DEBUG -->
+        <section id="sec-ai" class="section">
+          <div class="block">
+            <h2>1. Nguồn Ảnh nền chung (chọn thẻ để áp dụng ngay)</h2>
+            <div id="wpSourceCards" class="card-scroll-row"></div>
+
+            <div id="wpAnimeRow" style="margin-top:10px;">
+              <div class="field-label">Chu kỳ đổi ảnh Anime (theo giờ trong ngày)</div>
+              <div id="wpAnimeChips" class="chip-strip"></div>
+            </div>
+
+            <div id="wpBingRow" style="margin-top:10px; display:none;">
+              <button id="btnCycleBing" class="btn-secondary">🔀 Đổi ảnh Bing kế tiếp</button>
+            </div>
+          </div>
+
+          <div class="block">
+            <h2>🔑 Gemini API Key (cấu hình trực tiếp trong app)</h2>
+            <div class="token-row">
+              <input id="geminiKeyInput" type="password" placeholder="Dán Gemini API Key (AIza...) rồi bấm Lưu" />
+              <button id="btnSaveGeminiKey" class="btn-primary">💾 Lưu Key &amp; Chạy Gemini</button>
+            </div>
+          </div>
+
+          <div class="callout-grid">
+            <div class="callout callout-green">
+              <div class="co-label">Nguồn quyết định</div>
+              <div id="aiSourceVal" class="co-val">—</div>
+            </div>
+            <div class="callout callout-blue">
+              <div class="co-label">Model thực thi</div>
+              <div id="aiModelVal" class="co-val">—</div>
+            </div>
+            <div class="callout callout-purple">
+              <div class="co-label">Độ trễ / API Key</div>
+              <div id="aiLatencyVal" class="co-val">—</div>
+            </div>
+            <div class="callout callout-amber">
+              <div class="co-label">Cập nhật lúc</div>
+              <div id="aiTimeVal" class="co-val">—</div>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="block">
+              <div class="deck-toolbar" style="margin-bottom:8px;">
+                <h2 style="margin:0;">2. Can thiệp giao diện Mobile (chạm là áp dụng ngay)</h2>
+                <button id="btnRunGemini" class="btn-primary">✨ Chạy lại Gemini</button>
+              </div>
+              <div class="field-label">Bảng màu App (chỉ đổi nền/chữ — giữ nguyên màu nút macro)</div>
+              <div id="ovThemeCards" class="card-scroll-row"></div>
+
+              <div class="field-label" style="margin-top:10px;">Vị trí bố cục cụm nút &amp; đồng hồ</div>
+              <div id="ovLayoutCards" class="card-scroll-row"></div>
+
+              <div class="field-label" style="margin-top:10px;">Font chữ</div>
+              <div id="ovFontChips" class="chip-strip"></div>
+
+              <div class="param-box" style="margin-top:10px;">
+                <div class="field-label">Độ tối phủ nền (Scrim: <span id="ovScrimLabel">0.34</span>)</div>
+                <input id="ovScrim" type="range" min="0.20" max="0.55" step="0.02" value="0.34" />
+                <label class="check-row" style="margin:4px 0 0;">
+                  <input id="ovPomo" type="checkbox" checked />
+                  <span>Hiển thị Pomodoro Mini trên màn Deck</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="block">
+              <h2>Lịch sử gọi Gemini API (Attempts)</h2>
+              <table class="notion-table">
+                <thead>
+                  <tr><th>Model</th><th>HTTP</th><th>Ghi chú / Lỗi</th></tr>
+                </thead>
+                <tbody id="aiAttemptsBody"></tbody>
+              </table>
+              <h3 class="sub-h">Raw Spec JSON</h3>
+              <pre id="aiRawJson" class="code-box">{}</pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- COMPACT STUDIO THEMES TAB -->
+        <section id="sec-themes" class="section">
+          <div class="block">
+            <h2>Chọn bảng màu cho DeskDeck Studio (NotionThemes)</h2>
+            <p class="page-desc" style="margin-bottom:12px;">
+              Đổi giao diện riêng của Studio trên PC (không ảnh hưởng màu viền nút macro trên điện thoại).
+            </p>
+            <div id="studioThemeGrid" class="theme-card-grid"></div>
+          </div>
+        </section>
+
+        <!-- TRUSTED DEVICES & ROTATING PIN -->
+        <section id="sec-security" class="section">
+          <div class="callout-grid">
+            <div class="callout callout-blue">
+              <div class="co-label">Mã PIN ghép đôi xoay tua (5 phút)</div>
+              <div id="secPinVal" class="co-val" style="font-size:24px; letter-spacing:4px;">------</div>
+            </div>
+            <div class="callout callout-amber">
+              <div class="co-label">Tự động đổi PIN sau</div>
+              <div id="secPinCountdown" class="co-val">—</div>
+            </div>
+            <div class="callout callout-green">
+              <div class="co-label">Thiết bị đã tin tưởng</div>
+              <div id="secDevCount" class="co-val">0 thiết bị</div>
+            </div>
+          </div>
+
+          <div class="block">
+            <div class="deck-toolbar">
+              <h2 style="margin:0;">Danh sách thiết bị tin tưởng (Trusted Devices)</h2>
+              <button id="btnRotatePin" class="btn-primary">🔄 Đổi mã PIN ngay</button>
+            </div>
+            <table class="notion-table">
+              <thead>
+                <tr><th>Tên thiết bị</th><th>IP gần nhất</th><th>Ghép đôi lúc</th><th>Hoạt động cuối</th><th>Thao tác</th></tr>
+              </thead>
+              <tbody id="trustedDevicesBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- BROWSER EXTENSION -->
+        <section id="sec-extension" class="section">
+          <div class="callout callout-green" id="extStatusCallout">
+            <div class="co-label">Trạng thái DeskDeck Tab Bridge</div>
+            <div id="extStatusText" class="co-val">Chưa kết nối</div>
+          </div>
+          <div class="block">
+            <h2>Cài đặt Extension cho Chrome / Edge / Brave</h2>
+            <ol class="notion-list">
+              <li>Mở <code>chrome://extensions</code> hoặc <code>edge://extensions</code> và bật <strong>Developer mode</strong>.</li>
+              <li>Bấm <strong>Load unpacked</strong> và chọn thư mục <code>DeskDeck\extension</code>.</li>
+              <li>Bấm icon 🌲 <strong>DeskDeck Tab Bridge</strong>, dán Token bên dưới rồi bấm <strong>Lưu &amp; Kết nối</strong>.</li>
+            </ol>
+            <div class="token-row">
+              <input id="tokenField" type="password" readonly />
+              <button id="btnToggleToken" class="btn-secondary">Hiện</button>
+              <button id="btnCopyToken" class="btn-primary">📋 Copy Token</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="/studio/deck_editor.js"></script>
+  <script src="/studio/studio.js"></script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+{
+  "port": 8765,
+  "discoveryPort": 53841,
+  "hostName": "My Windows PC",
+  "gridColumns": 5,
+  "buttons": [
+    {
+      "id": "slider_vol",
+      "label": "Âm lượng PC",
+      "icon": "volume_up",
+      "color": "#3B82F6",
+      "action": "volume_set",
+      "kind": "slider",
+      "sliderKind": "master_volume",
+      "col": 0,
+      "row": 0,
+      "colSpan": 2,
+      "rowSpan": 1
+    },
+    {
+      "id": "slider_bright",
+      "label": "Độ sáng PC",
+      "icon": "speed",
+      "color": "#F59E0B",
+      "action": "volume_set",
+      "kind": "slider",
+      "sliderKind": "monitor_brightness",
+      "monitorIndex": 0,
+      "col": 2,
+      "row": 0,
+      "colSpan": 2,
+      "rowSpan": 1
+    },
+    {
+      "id": "vol_mute",
+      "label": "Mute",
+      "icon": "volume_off",
+      "color": "#F59E0B",
+      "action": "volume_mute",
+      "kind": "button",
+      "col": 4,
+      "row": 0,
+      "colSpan": 1
+    },
+    {
+      "id": "media_prev",
+      "label": "Previous",
+      "icon": "skip_previous",
+      "color": "#8B5CF6",
+      "action": "media_prev",
+      "kind": "button",
+      "col": 0,
+      "row": 1,
+      "colSpan": 1
+    },
+    {
+      "id": "media_play_pause",
+      "label": "Play / Pause",
+      "icon": "play_arrow",
+      "color": "#10B981",
+      "action": "media_play_pause",
+      "kind": "button",
+      "col": 1,
+      "row": 1,
+      "colSpan": 1
+    },
+    {
+      "id": "media_next",
+      "label": "Next",
+      "icon": "skip_next",
+      "color": "#8B5CF6",
+      "action": "media_next",
+      "kind": "button",
+      "col": 2,
+      "row": 1,
+      "colSpan": 1
+    },
+    {
+      "id": "app_browser",
+      "label": "Browser",
+      "icon": "public",
+      "color": "#14B8A6",
+      "action": "open_url",
+      "target": "https://www.google.com",
+      "kind": "button",
+      "col": 3,
+      "row": 1,
+      "colSpan": 1
+    },
+    {
+      "id": "app_terminal",
+      "label": "Terminal",
+      "icon": "terminal",
+      "color": "#64748B",
+      "action": "launch_app",
+      "target": "wt.exe",
+      "kind": "button",
+      "col": 4,
+      "row": 1,
+      "colSpan": 1
+    },
+    {
+      "id": "app_explorer",
+      "label": "Files",
+      "icon": "folder",
+      "color": "#06B6D4",
+      "action": "launch_app",
+      "target": "explorer.exe",
+      "kind": "button",
+      "col": 0,
+      "row": 2,
+      "colSpan": 1
+    },
+    {
+      "id": "app_notepad",
+      "label": "Notepad",
+      "icon": "edit_note",
+      "color": "#6366F1",
+      "action": "launch_app",
+      "target": "notepad.exe",
+      "kind": "button",
+      "col": 1,
+      "row": 2,
+      "colSpan": 1
+    },
+    {
+      "id": "app_calc",
+      "label": "Calculator",
+      "icon": "calculate",
+      "color": "#EC4899",
+      "action": "launch_app",
+      "target": "calc.exe",
+      "kind": "button",
+      "col": 2,
+      "row": 2,
+      "colSpan": 1
+    },
+    {
+      "id": "app_taskmgr",
+      "label": "Task Mgr",
+      "icon": "speed",
+      "color": "#EF4444",
+      "action": "launch_app",
+      "target": "taskmgr.exe",
+      "kind": "button",
+      "col": 3,
+      "row": 2,
+      "colSpan": 1
+    },
+    {
+      "id": "sys_lock",
+      "label": "Lock PC",
+      "icon": "lock",
+      "color": "#F97316",
+      "action": "lock_screen",
+      "kind": "button",
+      "col": 4,
+      "row": 2,
+      "colSpan": 1
+    }
+  ]
+}

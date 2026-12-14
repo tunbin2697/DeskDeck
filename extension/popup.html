@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <title>DeskDeck Tab Bridge</title>
+  <style>
+    body {
+      width: 280px;
+      margin: 0;
+      padding: 14px;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: #f4faf5;
+      color: #1f2e24;
+    }
+    h1 {
+      font-size: 14px;
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .status {
+      font-size: 12px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    .ok { background: #d6f0db; color: #1b5e20; }
+    .off { background: #fbe9e7; color: #b71c1c; }
+    label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: #4b6353;
+      margin: 8px 0 4px;
+    }
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 7px 8px;
+      border: 1px solid #c5dec9;
+      border-radius: 7px;
+      background: #ffffff;
+      font-size: 12px;
+    }
+    button {
+      margin-top: 10px;
+      width: 100%;
+      padding: 8px;
+      border: 0;
+      border-radius: 8px;
+      background: #2e7d32;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    button:hover { background: #256628; }
+    .hint {
+      margin-top: 8px;
+      font-size: 11px;
+      color: #5e7766;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <h1>🌲 DeskDeck Tab Bridge</h1>
+  <div id="statusBox" class="status off">Đang kiểm tra...</div>
+  <label for="portInput">Host Port (localhost)</label>
+  <input id="portInput" type="number" value="8765" />
+  <label for="tokenInput">Host Token (copy từ DeskDeck Studio)</label>
+  <input id="tokenInput" type="password" placeholder="Dán token tại đây..." />
+  <button id="saveBtn">Lưu & Kết nối</button>
+  <div class="hint">
+    Mở <strong>http://127.0.0.1:8765/studio</strong> → mục Browser Extension để copy Token nhanh.
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

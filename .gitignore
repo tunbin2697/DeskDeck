@@ -1,0 +1,37 @@
+# Portable toolchains & caches
+.tools/
+.local/
+.scratch/
+
+# Python / Host runtime artifacts & local secrets
+host/.cache/
+host/.pairing.json
+host/.trusted_devices.json
+host/config.local.json
+host/config.json
+config/wallpaper_state.json
+config/app_settings.json
+dist/
+build/
+*.spec
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Flutter / Android build artifacts
+mobile/build/
+mobile/.dart_tool/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/android/.gradle/
+mobile/android/local.properties
+mobile/android/app/debug/
+mobile/android/app/profile/
+mobile/android/app/release/
+**/.idea/
+*.iml
+
+.mcp.json
+.env
+.env.*
+!.env.example
